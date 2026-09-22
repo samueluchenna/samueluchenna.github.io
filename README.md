@@ -7,7 +7,7 @@ publishes it within a minute or two.
 ## Structure
 
 ```
-index.html              Home — positioning, approach, work, services, about, contact
+index.html              Home — hero with work, selected work, free-check sample, how it works, services, about, contact
 work/reveille.html      Case study 01 — Reveille Oil & Gas
 assets/css/site.css     All styling. One file.
 assets/js/site.js       Menu, scroll reveal, sticky contact bar. Optional.
@@ -54,11 +54,18 @@ Live at <https://samueluchenna.github.io/>.
 - **Colour** — near-black `#0F1211` on neutral paper `#F4F4F1`, one cobalt
   accent `#1B45D8`. Warm creams and corals were tried and removed: they read
   soft. Do not reintroduce a warm accent.
-- **Layout** — 960 px column, 640 px prose measure. Everything hangs off one
+- **Layout** — 1040 px column, 640 px prose measure. Everything hangs off one
   left axis so the eye is led down the page rather than across it.
 - **Rhythm** — sections alternate paper / soft paper / near-black.
 
 ## House rules
+
+- **Work first.** A visitor should see real work on the first screen and the
+  case study within one scroll. The hero carries the Reveille screenshots for that reason.
+- **Never publish a client's weaknesses that could cost them business** (e.g. certificate
+  or licence status). Describe the checking habit, not what it found.
+- **Nothing above the fold is `data-rise`.** Hidden-until-scrolled hero content showed a
+  blank first screen on phones.
 
 Learned the hard way on this site. Breaking them costs more than it saves.
 

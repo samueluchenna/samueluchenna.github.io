@@ -36,7 +36,7 @@
   --mono:"JetBrains Mono",Consolas,monospace;
 
   /* one narrow column, one prose measure — the whole layout hangs off these */
-  --wrap:960px;
+  --wrap:1040px;
   --measure:640px;
   --gut:24px;
   --ease:cubic-bezier(.22,.75,.28,1);
@@ -75,7 +75,7 @@ p{max-width:var(--measure)}
 .eyebrow::before{content:"";width:20px;height:2px;background:var(--accent);flex:none}
 
 /* ── bands + vertical rhythm ───────────────────────────────────────────── */
-.band{padding:clamp(80px,11vw,150px) 0;position:relative}
+.band{padding:clamp(64px,8.5vw,116px) 0;position:relative}
 .band-2{background:var(--paper-2)}
 .band-ink{background:var(--ink);color:var(--type-inv)}
 .band-ink h1,.band-ink h2,.band-ink h3{color:var(--type-inv)}
@@ -296,6 +296,94 @@ a:hover .go .arw{transform:translateX(6px)}
 .site-foot .brand .r{color:var(--type-inv-dim)}
 .site-foot a:hover{color:var(--accent-lift)}
 .foot-meta{font-size:.88rem;line-height:2}
+
+/* ── hero split: promise left, the work right (22 Sep 2026) ────────────── */
+.hero-split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,64px);align-items:center}
+.hero-split h1{font-size:clamp(2.1rem,4vw,3.3rem);max-width:none}
+@media (max-width:420px){.hero-split h1{font-size:2rem}.brand .r,.brand .d{display:none}}
+.device{position:relative;display:block;padding:0 0 46px 0}
+.device .desk{display:block;border-radius:6px}
+.device .phone{
+  position:absolute;right:-8px;bottom:26px;width:27%;border-radius:16px;
+  border:5px solid var(--ink);background:var(--ink);
+  box-shadow:0 24px 44px -18px rgba(15,18,17,.55);
+}
+.device .phone img{border-radius:10px}
+.device .tag{
+  position:absolute;left:0;bottom:0;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--type-dim);
+}
+.device:hover .tag{color:var(--accent)}
+@media (max-width:880px){
+  .hero-split{grid-template-columns:1fr}
+  .device{max-width:560px}
+}
+
+/* ── case study block on the dark band ─────────────────────────────────── */
+.kicker{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.band-ink .kicker{color:var(--accent-lift)}
+.case{border-top:1px solid var(--line-inv);padding-top:clamp(34px,4vw,48px)}
+.case-head h3{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.08;letter-spacing:-.035em;margin:14px 0 16px;max-width:22ch}
+.case-head p{max-width:60ch}
+.case-shots{display:grid;grid-template-columns:1.9fr 1fr;grid-auto-rows:1fr;gap:14px;margin-top:clamp(28px,3.5vw,40px)}
+.case-shots .big{grid-row:span 2}
+.case-shots .big img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.case-shots .shot:not(.big){position:relative;min-height:0}
+.case-shots .shot:not(.big) img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:680px){
+  .case-shots{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .case-shots .big{grid-column:span 2;grid-row:auto}
+  .case-shots .shot:not(.big){aspect-ratio:3/2}
+}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(28px,3.5vw,40px);border-top:1px solid var(--line-inv)}
+.facts > div{padding:24px 26px 0 0}
+.facts > div + div{padding-left:26px;border-left:1px solid var(--line-inv)}
+.facts dt{font-family:var(--display);font-weight:700;font-size:clamp(2rem,3.4vw,2.7rem);line-height:1;letter-spacing:-.05em;color:var(--type-inv)}
+.facts dd{margin-top:10px;font-size:.9rem;line-height:1.5;color:var(--type-inv-dim);max-width:30ch}
+@media (max-width:680px){
+  .facts{grid-template-columns:1fr}
+  .facts > div,.facts > div + div{padding:20px 0 0;border-left:0}
+}
+.also{margin-top:clamp(52px,6vw,80px);padding-top:clamp(28px,3vw,36px);border-top:1px solid var(--line-inv);max-width:var(--measure)}
+.also h3{margin:12px 0 12px}
+.also p{font-size:.96rem}
+
+/* ── the sample visibility check ───────────────────────────────────────── */
+.sheet{
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--ink);padding:24px 26px 20px;
+  box-shadow:0 1px 3px rgba(15,18,17,.06),0 22px 44px -24px rgba(15,18,17,.4);
+}
+.sheet-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.sheet-top span:last-child{color:var(--type-dim)}
+.sheet-title{font-family:var(--display);font-weight:700;font-size:1.28rem;letter-spacing:-.025em;line-height:1.2;margin:10px 0 16px;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.sheet-rows{list-style:none;counter-reset:row}
+.sheet-rows li{counter-increment:row;display:grid;grid-template-columns:26px 1fr;column-gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet-rows li::before{
+  content:counter(row);grid-row:span 2;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;
+  font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.sheet-rows b{font-weight:600;font-size:.98rem}
+.sheet-rows span{font-size:.88rem;line-height:1.5;color:var(--type-dim)}
+.sheet-foot{margin-top:14px;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;line-height:1.6;color:var(--type-dim)}
+
+/* ── how it works + services ───────────────────────────────────────────── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.step{padding:30px 30px 6px 0;border-top:2px solid var(--ink);display:flex;flex-direction:column;gap:12px}
+.step + .step{padding-left:30px}
+.step .idx{font-family:var(--mono);font-size:.67rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
+.step p{font-size:.95rem;color:var(--type-dim)}
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr}
+  .step,.step + .step{padding:24px 0 20px}
+}
+.svc{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,4vw,56px)}
+.svc li{padding:24px 0 26px;border-top:1px solid var(--line)}
+.svc h3{margin-bottom:8px}
+.svc p{font-size:.95rem;color:var(--type-dim)}
+@media (max-width:680px){.svc{grid-template-columns:1fr}}
+
+.lnk{color:var(--accent);font-weight:500}
+.band-ink .lnk{color:var(--accent-lift)}
 
 /* ── reveal ────────────────────────────────────────────────────────────── */
 /* Gated on .js — set by an inline script in <head>. Without this, a visitor
